@@ -1,0 +1,64 @@
+<div class="p-3">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">OrderId : {{ orderId }}</div>
+        <div class="card-body">
+          <ul class="list-group">
+            <li class="list-group-item">OrderId: {{ orderDetails.id }}</li>
+            <li class="list-group-item">
+              Date: {{ orderDetails.createdAt | date : "dd/MM/yyyy" }}
+            </li>
+            <li class="list-group-item">status: {{ orderDetails.status }}</li>
+            <li class="list-group-item">
+              CustomerId: {{ orderDetails.customer.customerId }}
+            </li>
+            <li class="list-group-item">
+              Name: {{ orderDetails.customer.name }}
+            </li>
+            <li class="list-group-item">
+              Email: {{ orderDetails.customer.email }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">ProductItems</div>
+        <div class="card-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Discount</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (pi of orderDetails.productItems; track pi.id) {
+              <tr>
+                <td>{{ pi.product.id }}</td>
+                <td>{{ pi.product.name }}</td>
+                <td>{{ pi.price | number : "0.2" }}</td>
+                <td>{{ pi.quantity }}</td>
+                <td>{{ pi.discount | number : "0.2" }}</td>
+                <td class="text-end">{{ pi.amount | number : "0.2" }}</td>
+              </tr>
+              }
+              <tr>
+                <td>Total</td>
+                <td colspan="5" class="text-end">
+                  {{ orderDetails.total | number : "0.2" }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

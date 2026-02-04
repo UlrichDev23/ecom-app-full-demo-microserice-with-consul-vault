@@ -1,0 +1,9 @@
+// Status: 200, time: 941ms, size: 2 B
+### HTTP Request ▏#1
+POST http://localhost:8081/actuator/refresh HTTP/1.1
+content-type: application/json
+date: Tue, 20 Jan 2026 16:33:09 GMT
+transfer-encoding: chunked
+
+[]
+>> C:\Users\ACER\Documents\Spring\ecom-application-consul\.idea\httpClient\01-20\HTTP Request ▏#1\2026-01-20T173310.json
